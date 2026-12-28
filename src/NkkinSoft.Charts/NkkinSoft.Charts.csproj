@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>NkkinSoft.Charts</PackageId>
+    <Version>0.1.0-preview.2</Version>
+    <Authors>NkkinSoft</Authors>
+    <Title>NkkinSoft.Charts</Title>
+    <Copyright>Copyright © 2026 Nkkinsoft</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Description>Lightweight, dependency-free chart geometry and evidence-first analytics for .NET 10 and .NET 11. Adaptive line/area/sparkline paths, grouped and stacked bars, pie/donut, scatter, static SVG export, exact decimal contributions and non-mutating what-if scenarios.</Description>
+    <PackageProjectUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageIcon>package-icon.png</PackageIcon>
+    <PackageReleaseNotes>Preview 2: grouped and diverging stacked bars/columns, area, pie/donut, scatter, sparkline geometry and standalone SVG export; exact decimal evidence, missing-data handling, cached bar layout, custom palettes and RTL categorical layout. Early managed preview; no native chart controls yet.</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>portable</DebugType>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>charts;visualization;analytics;dashboard;svg;data-visualization;bar-chart;pie-chart;scatter;line-chart;offline</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../assets/package-icon.png" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

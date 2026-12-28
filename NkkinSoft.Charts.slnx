@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/NkkinSoft.Charts/NkkinSoft.Charts.csproj" />
+  <Project Path="tests/NkkinSoft.Charts.Tests/NkkinSoft.Charts.Tests.csproj" />
+  <Project Path="benchmarks/NkkinSoft.Charts.Benchmarks/NkkinSoft.Charts.Benchmarks.csproj" />
+  <Project Path="samples/AtlasStock.Insights/AtlasStock.Insights.csproj" />
+</Solution>

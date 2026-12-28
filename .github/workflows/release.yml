@@ -1,0 +1,70 @@
+name: Publish explicit NuGet preview
+
+on:
+  push:
+    tags:
+      - 'v*-preview.*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Nkkinsoft/NkkinSoft.Charts' && github.event_name == 'push' && github.ref_type == 'tag' && github.event.created == true && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Checkout exact tag with full refs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify repository, fresh preview tag, version, main tip and license
+        id: release
+        run: python3 scripts/validate_release.py
+      - name: Setup pinned .NET SDKs
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.405
+            11.0.101
+      - name: Verify release guard
+        run: python3 scripts/test_release_guard.py
+      - name: Build both frameworks
+        run: dotnet build NkkinSoft.Charts.slnx -c Release
+      - name: Run all regressions on .NET 10
+        run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net10.0 --no-build
+      - name: Run all regressions on .NET 11
+        run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net11.0 --no-build
+      - name: Generate sample chart gallery
+        run: dotnet run --project samples/AtlasStock.Insights -c Release -f net11.0 --no-build
+      - name: Pack only the verified source
+        run: dotnet pack src/NkkinSoft.Charts -c Release --no-build -o artifacts
+      - name: Validate package identity, icon, README, symbols, license and exact commit
+        env:
+          RELEASE_COMMIT: ${{ steps.release.outputs.commit }}
+        run: python3 scripts/verify_package.py artifacts --require-repository-commit "$RELEASE_COMMIT"
+      - name: Compile and run README examples from exact nupkg
+        run: python3 scripts/check_readme_examples.py artifacts
+      - name: Publish primary package and associated portable symbols
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${NUGET_API_KEY:-}" ]]; then
+            echo "::error::The repository's NuGet publishing secret is missing."
+            exit 1
+          fi
+          # NuGet 7.6+ reads NUGET_API_KEY from the environment. Do not print it
+          # or pass it on the command line. No duplicate skipping: conflicts
+          # or partial publication must be investigated before any retry.
+          dotnet nuget push "artifacts/NkkinSoft.Charts.${RELEASE_VERSION}.nupkg" --source https://api.nuget.org/v3/index.json
