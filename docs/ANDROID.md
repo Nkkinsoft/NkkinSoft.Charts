@@ -1,6 +1,12 @@
 # NkkinSoft.Charts.Android — preview 3
 
-A programmatically constructed Android-only native `View` using Android Canvas, with no Skia or continuous animation dependency. Use after the preview package has been released; this source is a candidate.
+A programmatically constructed Android-only native `View` using Android Canvas, with no Skia or continuous animation dependency.
+
+Install the exact prerelease in the corresponding Android project:
+
+```sh
+dotnet add package NkkinSoft.Charts.Android --version 0.1.0-preview.3
+```
 
 ```csharp
 var chart = new NkkinSoft.Charts.Android.NativeChartView(context);

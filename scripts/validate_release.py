@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from project_metadata import property_value
+from project_metadata import ROOT, property_value
 
 REPOSITORY = "Nkkinsoft/NkkinSoft.Charts"
 PREVIEW_TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-preview\.(0|[1-9][0-9]*)\Z")
@@ -35,8 +35,14 @@ def main():
     require(property_value("PackageId") == "NkkinSoft.Charts", "unexpected package ID")
     version = property_value("Version")
     require(version and tag == "v" + version, "tag/version mismatch")
-    require(bool(property_value("PackageLicenseExpression") or property_value("PackageLicenseFile")),
+    require(property_value("PackageLicenseExpression") == "MIT",
             "package license not configured")
+    for package in ("NkkinSoft.Charts.Android", "NkkinSoft.Charts.Maui"):
+        project = ROOT / "src" / package / f"{package}.csproj"
+        require(project.is_file(), f"missing {package} project")
+        require(property_value("PackageId", project) == package, f"{package} ID mismatch")
+        require(property_value("Version", project) == version, f"{package} version mismatch")
+        require(property_value("PackageLicenseExpression", project) == "MIT", f"{package} license mismatch")
     event_sha = os.environ.get("GITHUB_SHA", "")
     require(re.fullmatch(r"[0-9a-f]{40}", event_sha), "invalid event SHA")
     commit = sha("HEAD")

@@ -4,6 +4,12 @@ Android-only MAUI wrapper over the native Android Canvas chart. The preview targ
 
 Register the handler: `MauiApp.CreateBuilder().UseMauiApp<App>().UseNkkinSoftCharts()`.
 
+Install the exact prerelease in the corresponding Android project:
+
+```sh
+dotnet add package NkkinSoft.Charts.Maui --version 0.1.0-preview.3
+```
+
 ```csharp
 var chart = new NkkinSoft.Charts.Maui.ChartView
 {

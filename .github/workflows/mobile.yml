@@ -7,13 +7,19 @@ on:
       - 'docs/ANDROID.md'
       - 'docs/MAUI.md'
       - 'NuGet.Mobile.Config'
-      - 'scripts/install_android_sdk.py'
+      - 'scripts/**'
+      - 'README.md'
+      - '.github/workflows/release.yml'
       - '.github/workflows/mobile.yml'
   push:
     branches: [main]
     paths:
       - 'src/**'
       - 'samples/ChartGallery.*/**'
+      - 'scripts/**'
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/release.yml'
       - 'NuGet.Mobile.Config'
       - '.github/workflows/mobile.yml'
   workflow_dispatch:
@@ -22,7 +28,7 @@ permissions:
 jobs:
   mobile:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,11 +45,7 @@ jobs:
           python3 scripts/install_android_sdk.py "$RUNNER_TEMP/charts-android"
           echo "ANDROID_HOME=$RUNNER_TEMP/charts-android" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$RUNNER_TEMP/charts-android" >> "$GITHUB_ENV"
-      - name: Build Android library both frameworks
-        run: dotnet build src/NkkinSoft.Charts.Android -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
-      - name: Build MAUI library both frameworks
-        run: dotnet build src/NkkinSoft.Charts.Maui -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
-      - name: Build standalone native gallery APK
-        run: dotnet build samples/ChartGallery.Android -c Debug -f net11.0-android37.0 -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
-      - name: Build standalone MAUI gallery APK
-        run: dotnet build samples/ChartGallery.Maui -c Debug -f net11.0-android37.0 -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
+      - name: Pack exact core for isolated mobile package consumers
+        run: dotnet pack src/NkkinSoft.Charts -c Release -o artifacts
+      - name: Pack mobile adapters and build galleries from exact packages
+        run: bash scripts/package_mobile.sh

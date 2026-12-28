@@ -1,4 +1,4 @@
-# Preview 3 candidate mobile build
+# Preview 3 mobile build
 
 The core solution remains workload-free. The separate `NkkinSoft.Charts.Mobile.slnx` contains Android and Android-only MAUI adapters plus two sample apps.
 
@@ -27,7 +27,7 @@ The sample package identifiers are distinct from any production application and 
 
 - Candidate packages packed locally (never published): core ~99 KB, Android adapter ~39 KB, MAUI adapter ~21 KB. Adapter pack was actually compiled against the exact local core/Android candidate nupkg dependencies; Android nuspec pins `NkkinSoft.Charts [0.1.0-preview.3]`, MAUI nuspec pins `NkkinSoft.Charts.Android [0.1.0-preview.3]` plus tested MAUI Controls baselines. Each adapter contains its own two target DLLs only and no Skia dependency. Core package's 10 README snippets compile/run on both runtimes.
 
-Neither mobile candidate package is published or wired to the current core-only tag release workflow. Add dedicated release packaging gates and confirm exact dependency packages before future publication.
+The explicit preview tag release now validates, packs and tests the three exact packages. It builds actual mobile gallery package consumers with isolated package cache and source mapping before publication; the tag must match both adapters and core.
 
 ## Gallery 2 device-feedback fix
 
@@ -37,4 +37,4 @@ Gallery 2 removes that single-view dependency: 11 explicitly named cards are pre
 
 The new debug test package IDs (`com.nkkinsoft.charts.gallery.preview3.gallery2`, `com.nkkinsoft.charts.maui.preview3.gallery2`) allow side-by-side installation and avoid requiring removal of the first debug previews. Version code 4, display version 0.1.0-preview.3-gallery2. No changes to production app identifiers, package release status or inventory data.
 
-Gallery 2 validation: portable host Release solution clean, 80/80 regression suites on each .NET 10 and 11 runtime; six new suites exercise named selection, all 11 actual model variants, narrow projected phone bounds (220/280/320), wrong-line/same-kind fallback detection, missing frames/RTL and source evidence. Both native and MAUI adapters compiled Release for API36 and API37 with zero warnings/errors; both Gallery 2 ARM64 Debug APKs built cleanly and independently verified for package ID, v2/v3 debug signature, embedded assembly stores (including named controls and frame diagnostic strings), ZIP CRC and ZIP 16 KiB alignment. There is no emulator acceleration or user-device screenshot in this validation; physical user verification of the chart cards and frame diagnostic remains pending.
+Gallery 2 validation: portable host Release solution clean, 80/80 regression suites on each .NET 10 and 11 runtime; six new suites exercise named selection, all 11 actual model variants, narrow projected phone bounds (220/280/320), wrong-line/same-kind fallback detection, missing frames/RTL and source evidence. Both native and MAUI adapters compiled Release for API36 and API37 with zero warnings/errors; both Gallery 2 ARM64 Debug APKs built cleanly and independently verified for package ID, v2/v3 debug signature, embedded assembly stores (including named controls and frame diagnostic strings), ZIP CRC and ZIP 16 KiB alignment. There is no emulator acceleration or user-device screenshot in this validation; the author subsequently reported that both Gallery 2 apps display all charts correctly and pass the frame diagnostic on a physical phone. Frame timing, TalkBack and broad device coverage remain unverified.

@@ -31,7 +31,7 @@ jobs:
       - run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net10.0 --no-build
       - run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net11.0 --no-build
       - run: dotnet run --project samples/AtlasStock.Insights -c Release -f net11.0 --no-build
-      - run: dotnet pack src/NkkinSoft.Charts -c Release --no-build -o artifacts
+      - run: dotnet pack src/NkkinSoft.Charts -c Release --no-build --no-restore -o artifacts
       - name: Validate licensed package, icon, README and symbols
         run: python3 scripts/verify_package.py artifacts
       - run: python3 scripts/check_readme_examples.py artifacts

@@ -26,6 +26,10 @@ with tempfile.TemporaryDirectory(prefix="charts-release-guard-") as folder:
     <PackageId>NkkinSoft.Charts</PackageId><Version>0.1.0-preview.2</Version>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup></Project>""", encoding="utf-8")
+    for package in ("NkkinSoft.Charts.Android", "NkkinSoft.Charts.Maui"):
+        path = work / "src" / package / f"{package}.csproj"
+        path.parent.mkdir(parents=True)
+        path.write_text(project.read_text().replace("NkkinSoft.Charts", package))
     git(work, "init", "-b", "main")
     git(work, "config", "user.name", "Release Guard Fixture")
     git(work, "config", "user.email", "fixture@example.invalid")
@@ -73,6 +77,15 @@ with tempfile.TemporaryDirectory(prefix="charts-release-guard-") as folder:
     check("invalid event SHA", False, overrides={"GITHUB_SHA": "unsafe"})
     project.write_text(project.read_text().replace("<PackageLicenseExpression>MIT</PackageLicenseExpression>", ""), encoding="utf-8")
     check("missing license", False)
+    adapter = work / "src/NkkinSoft.Charts.Android/NkkinSoft.Charts.Android.csproj"
+    original = adapter.read_text()
+    project.write_text(project.read_text().replace("</PropertyGroup>", "<PackageLicenseExpression>MIT</PackageLicenseExpression></PropertyGroup>"))
+    adapter.write_text(original.replace("preview.2", "preview.3"))
+    check("adapter version mismatch", False)
+    adapter.write_text(original.replace("MIT", "Other"))
+    check("adapter license mismatch", False)
+    adapter.write_text(original)
+    project.write_text(project.read_text().replace("<PackageLicenseExpression>MIT</PackageLicenseExpression>", ""))
     project.write_text(project.read_text().replace("</PropertyGroup>", "<PackageLicenseExpression>MIT</PackageLicenseExpression></PropertyGroup>"),
                        encoding="utf-8")
     git(work, "add", ".")
@@ -84,4 +97,4 @@ with tempfile.TemporaryDirectory(prefix="charts-release-guard-") as folder:
     git(work, "update-ref", "refs/remotes/origin/main", commit)
     check("event points to another commit", False, overrides={"GITHUB_SHA": newer})
     check("restored exact tag", True)
-print("14/14 release guard fixtures passed; no external actions.")
+print("16/16 release guard fixtures passed; no external actions.")
