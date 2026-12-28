@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android36.0;net11.0-android37.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>com.nkkinsoft.charts.gallery.preview3.gallery2</ApplicationId>
+    <ApplicationVersion>4</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0-preview.3-gallery2</ApplicationDisplayVersion>
+    <ApplicationTitle>Nkkin Charts Gallery 2</ApplicationTitle>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore>
+    <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NkkinSoft.Charts.Android/NkkinSoft.Charts.Android.csproj" Condition="'$(UseChartPackageReferences)' != 'true'" />
+    <PackageReference Include="NkkinSoft.Charts.Android" Version="[0.1.0-preview.3]" Condition="'$(UseChartPackageReferences)' == 'true'" />
+  </ItemGroup>
+</Project>

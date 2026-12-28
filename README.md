@@ -6,9 +6,23 @@ A lightweight, dependency-free chart geometry and offline intelligence toolkit f
 
 [NuGet package](https://www.nuget.org/packages/NkkinSoft.Charts) · [Repository](https://github.com/Nkkinsoft/NkkinSoft.Charts)
 
-> **0.1.0-preview.2** is an early engineering preview. The package contains the managed geometry, analysis and SVG export APIs below. It is not a native chart control, MAUI view, full plotting platform, or stable API contract. Interactive rendering, native Android/MAUI adapters and physical-device performance validation are upcoming work.
+> **0.1.0-preview.3** is an early engineering preview. The published package contains the managed geometry, analysis and SVG export APIs below. It is not a native chart control, MAUI view, full plotting platform, or stable API contract. The separate Preview 3 Android adapters are described below; physical-device performance validation remains upcoming work.
 
 **License:** MIT. Use, modify and redistribute the library under the terms of the included license.
+
+## Preview 3: native chart studio
+
+**0.1.0-preview.3** adds portable chart models, projected chart frames and real source selection, with two separately packaged Android-only adapters:
+
+| Package | Target | Role |
+|---|---|---|
+| `NkkinSoft.Charts` | .NET 10 / .NET 11 | Existing core + reusable immutable scene and hit testing |
+| `NkkinSoft.Charts.Android` | net10.0-android36.0 / net11.0-android37.0, API 24+ | Native Android Canvas view |
+| `NkkinSoft.Charts.Maui` | Same Android targets | MAUI handler over the same native view |
+
+Native charts support line, area, grouped/diverging stacked bars or columns, pie, donut, scatter and sparkline, custom palettes, dark theme, RTL category order, and touch selection/accessible evidence traversal. No Skia, no runtime chart animation or background frame timers. Model and size changes rebuild cached paths; static draws reuse them. This is an Android-first preview, not an iOS/Windows MAUI control or completed device accessibility certification.
+
+`samples/ChartGallery.Android` provides a synthetic on-device gallery and `samples/ChartGallery.Maui` exercises the actual MAUI handler. Gallery 2 exposes all 11 named chart variants as independent views, with direct named buttons, previous/next, and a check of actual chart frames. See `docs/ANDROID.md`, `docs/MAUI.md` and `docs/MOBILE-BUILD.md`. Atlas Stock is not changed by these samples. Local Preview 3 checks: 80/80 portable regression suites on each runtime (19,200 randomized oracle scenarios per runtime); both Android and MAUI adapter libraries build their API36 and API37 targets; both separate ARM64 gallery APKs compile, sign and embed the expected assemblies. The author confirmed that both Gallery 2 apps display all charts and pass the frame self-check on a physical phone. This is user-reported smoke testing, not frame-time benchmarking or TalkBack certification.
 
 ## Contents
 
@@ -30,19 +44,29 @@ A lightweight, dependency-free chart geometry and offline intelligence toolkit f
 
 ## Installation
 
-After the preview is published to NuGet.org, select **Include prerelease** in Visual Studio's package manager, or install the exact version:
+For the Preview 3 core, select **Include prerelease** in Visual Studio's package manager, or install the exact version:
 
 ```sh
-dotnet add package NkkinSoft.Charts --version 0.1.0-preview.2
+dotnet add package NkkinSoft.Charts --version 0.1.0-preview.3
 ```
 
 ```xml
-<PackageReference Include="NkkinSoft.Charts" Version="0.1.0-preview.2" />
+<PackageReference Include="NkkinSoft.Charts" Version="0.1.0-preview.3" />
 ```
 
 The package provides distinct `net10.0` and `net11.0` assemblies with no external NuGet dependencies. The API namespace is `NkkinSoft.Charts`. Source builds use the checked-in solution; see [Build and verify](#build-and-verify).
 
-**Compatibility:** this preview is portable managed code. It has been built and tested on both desktop runtimes. It does not ship an Android, iOS, Windows UI or MAUI control, nor has platform-specific compatibility, trimming, NativeAOT or hardware acceleration been verified. Render SVG or implement the native adapter appropriate to your application.
+For native Android projects, install the Android adapter; for Android-only MAUI projects, install the MAUI adapter (it brings the Android and core packages transitively):
+
+```sh
+dotnet add package NkkinSoft.Charts.Android --version 0.1.0-preview.3
+# Or in an Android MAUI project:
+dotnet add package NkkinSoft.Charts.Maui --version 0.1.0-preview.3
+```
+
+See [native Android integration](https://github.com/Nkkinsoft/NkkinSoft.Charts/blob/main/docs/ANDROID.md) and [MAUI integration](https://github.com/Nkkinsoft/NkkinSoft.Charts/blob/main/docs/MAUI.md) for examples. The release workflow verifies each package and builds the actual gallery apps using local package references rather than source references.
+
+**Compatibility:** this preview is portable managed code. It has been built and tested on both desktop runtimes. The published core package does not ship an Android, iOS, Windows UI or MAUI control. Android-only adapters are separate Preview 3 packages; trimming, NativeAOT and hardware acceleration have not been verified. Render SVG or implement the native adapter appropriate to your application.
 
 ## Chart types
 
@@ -60,7 +84,7 @@ The package provides distinct `net10.0` and `net11.0` assemblies with no externa
 
 Chart type selection should reflect the question the data answers. Use different charts for movement trends, inventory value by category, stock-health composition and quantity/value relationships. Do not treat recorded stock movements as sales or profit without the appropriate sales/accounting data.
 
-Not implemented in this preview: stacked/multi-series area, candlesticks, heatmaps, treemaps, time-axis calendars, animation, gesture handling, live controls, or native chart adapters.
+Not implemented in this preview: stacked/multi-series area, candlesticks, heatmaps, treemaps, time-axis calendars, animation, and gesture zoom/pan. Native Android controls are available in the separate adapters.
 
 ## Quick start
 
@@ -454,8 +478,8 @@ NkkinSoft.Charts is licensed under the [MIT License](https://spdx.org/licenses/M
 
 ## Roadmap
 
-1. Introduce a native Android canvas renderer, chart semantics, touch hit-testing, viewport gestures and physical-device frame/allocation benchmarking.
-2. Optional .NET MAUI adapter with XAML/bindings, accessible native controls, RTL-aware presentation, lifecycle and reduced-motion handling.
+1. Validate the candidate native Android Canvas renderer and evidence selection on physical devices; extend gesture zoom/pan, chart semantics and real frame/allocation benchmarking.
+2. Expand and validate the candidate Android MAUI adapter with richer XAML/bindings, accessible native controls and lifecycle/device tests.
 3. Extend time/categorical axes, multi-series trend composition, stacked area, additional chart types and streaming data.
 4. Integrate the evidence-first engine into a real inventory Insights experience, separated from transaction mutations.
 5. Build a reproducible benchmark suite against established chart libraries on matched workloads; strengthen compatibility, documentation and release gates.

@@ -4,4 +4,5 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../../src/NkkinSoft.Charts/NkkinSoft.Charts.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="../../samples/ChartGallery.Android/GalleryData.cs" Link="GalleryData.cs" /></ItemGroup>
 </Project>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android36.0;net11.0-android37.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>com.nkkinsoft.charts.maui.preview3.gallery2</ApplicationId>
+    <ApplicationVersion>4</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0-preview.3-gallery2</ApplicationDisplayVersion>
+    <ApplicationTitle>Nkkin Charts MAUI Gallery 2</ApplicationTitle>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android37.0'">
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NkkinSoft.Charts.Maui/NkkinSoft.Charts.Maui.csproj" Condition="'$(UseChartPackageReferences)' != 'true'" />
+    <PackageReference Include="NkkinSoft.Charts.Maui" Version="[0.1.0-preview.3]" Condition="'$(UseChartPackageReferences)' == 'true'" />
+    <Compile Include="../ChartGallery.Android/GalleryData.cs" Link="GalleryData.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/NkkinSoft.Charts/NkkinSoft.Charts.csproj" />
+  <Project Path="src/NkkinSoft.Charts.Android/NkkinSoft.Charts.Android.csproj" />
+  <Project Path="src/NkkinSoft.Charts.Maui/NkkinSoft.Charts.Maui.csproj" />
+  <Project Path="samples/ChartGallery.Android/ChartGallery.Android.csproj" />
+  <Project Path="samples/ChartGallery.Maui/ChartGallery.Maui.csproj" />
+</Solution>

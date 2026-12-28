@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android36.0;net11.0-android37.0</TargetFrameworks>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <UseMaui>true</UseMaui>
+    <PackageId>NkkinSoft.Charts.Maui</PackageId>
+    <Version>0.1.0-preview.3</Version>
+    <Authors>NkkinSoft</Authors>
+    <Description>Android-only .NET MAUI chart controls wrapping the native NkkinSoft.Charts.Android Canvas renderer.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</RepositoryUrl>
+    <RepositoryType>git</RepositoryType><PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageIcon>package-icon.png</PackageIcon><PackageReadmeFile>MAUI.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android37.0'">
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NkkinSoft.Charts.Android/NkkinSoft.Charts.Android.csproj" Condition="'$(UseChartPackageReferences)' != 'true'" />
+    <PackageReference Include="NkkinSoft.Charts.Android" Version="[0.1.0-preview.3]" Condition="'$(UseChartPackageReferences)' == 'true'" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../assets/package-icon.png" Pack="true" PackagePath="/" />
+    <None Include="../../docs/MAUI.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
