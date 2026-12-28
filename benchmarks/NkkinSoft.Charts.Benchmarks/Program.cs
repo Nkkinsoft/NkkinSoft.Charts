@@ -50,6 +50,8 @@ foreach(int n in new[]{10_000,100_000,1_000_000})
     }
 }
 
+GeometryBenchmarks.Run();
+
 static void Scan(ChartPoint[] p,double lo,double hi,Span<EnvelopeColumn> dest)
 {
     int l=0,r=p.Length;
