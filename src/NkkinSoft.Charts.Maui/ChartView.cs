@@ -22,6 +22,8 @@ public sealed class ChartView : View
     public ChartTheme ChartTheme { get => (ChartTheme)GetValue(ChartThemeProperty); set => SetValue(ChartThemeProperty,value); }
     public IReadOnlyList<string>? Palette { get => (IReadOnlyList<string>?)GetValue(PaletteProperty); set => SetValue(PaletteProperty,value); }
     public bool RightToLeft { get => (bool)GetValue(RightToLeftProperty); set => SetValue(RightToLeftProperty,value); }
+    /// <summary>Currently projected native frame, available after layout; useful for gallery diagnostics.</summary>
+    public ChartFrame? ProjectedFrame => (Handler?.PlatformView as NativeChartView)?.Frame;
     public ChartHit? Selection => (Handler?.PlatformView as NativeChartView)?.Selection;
     public event EventHandler<ChartSelectionEventArgs>? SelectionChanged;
     public void SelectNext() => (Handler?.PlatformView as NativeChartView)?.SelectNext();

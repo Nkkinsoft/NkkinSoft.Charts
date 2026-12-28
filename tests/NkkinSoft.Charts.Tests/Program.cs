@@ -205,7 +205,7 @@ var tests = new (string Name, Action Run)[]
     })
 };
 
-tests = [.. tests, .. ChartGeometryTests.Cases, .. ChartFrameTests.Cases];
+tests = [.. tests, .. ChartGeometryTests.Cases, .. ChartFrameTests.Cases, .. GalleryNavigationTests.Cases];
 int failures=0;
 foreach (var (name,run) in tests)
 {

@@ -5,10 +5,10 @@
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
-    <ApplicationId>com.nkkinsoft.charts.maui.preview3</ApplicationId>
-    <ApplicationVersion>3</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.0-preview.3</ApplicationDisplayVersion>
-    <ApplicationTitle>Nkkin Charts MAUI</ApplicationTitle>
+    <ApplicationId>com.nkkinsoft.charts.maui.preview3.gallery2</ApplicationId>
+    <ApplicationVersion>4</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0-preview.3-gallery2</ApplicationDisplayVersion>
+    <ApplicationTitle>Nkkin Charts MAUI Gallery 2</ApplicationTitle>
     <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
