@@ -1,0 +1,30 @@
+name: Build, regression checks and package
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet build NkkinSoft.Charts.slnx -c Release
+      - run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net10.0 --no-build
+      - run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net11.0 --no-build
+      - run: dotnet run --project samples/AtlasStock.Insights -c Release -f net11.0 --no-build
+      - run: dotnet pack src/NkkinSoft.Charts -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: charts-preview-ci
+          path: |
+            artifacts/*.nupkg
+            artifacts/*.svg
+          if-no-files-found: error

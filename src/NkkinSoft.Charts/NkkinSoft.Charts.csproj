@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>NkkinSoft.Charts</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>NkkinSoft</Authors>
+    <Description>Dependency-free, evidence-first chart intelligence and adaptive chart geometry for .NET.</Description>
+    <PackageProjectUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>charts;visualization;analytics;dashboard;offline</PackageTags>
+  </PropertyGroup>
+  <ItemGroup><None Include="../../README.md" Pack="true" PackagePath="/" /></ItemGroup>
+</Project>
