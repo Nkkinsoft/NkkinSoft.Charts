@@ -1,0 +1,49 @@
+name: Android and MAUI preview build
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'samples/ChartGallery.*/**'
+      - 'docs/ANDROID.md'
+      - 'docs/MAUI.md'
+      - 'NuGet.Mobile.Config'
+      - 'scripts/install_android_sdk.py'
+      - '.github/workflows/mobile.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'samples/ChartGallery.*/**'
+      - 'NuGet.Mobile.Config'
+      - '.github/workflows/mobile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.405
+            11.0.101
+      - name: Install Android / MAUI Android workload
+        run: dotnet workload install maui-android --skip-manifest-update --source https://api.nuget.org/v3/index.json
+      - name: Install checksummed Google SDKs
+        run: |
+          python3 scripts/install_android_sdk.py "$RUNNER_TEMP/charts-android"
+          echo "ANDROID_HOME=$RUNNER_TEMP/charts-android" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$RUNNER_TEMP/charts-android" >> "$GITHUB_ENV"
+      - name: Build Android library both frameworks
+        run: dotnet build src/NkkinSoft.Charts.Android -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
+      - name: Build MAUI library both frameworks
+        run: dotnet build src/NkkinSoft.Charts.Maui -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
+      - name: Build standalone native gallery APK
+        run: dotnet build samples/ChartGallery.Android -c Debug -f net11.0-android37.0 -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"
+      - name: Build standalone MAUI gallery APK
+        run: dotnet build samples/ChartGallery.Maui -c Debug -f net11.0-android37.0 -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_21_X64" -p:RestoreConfigFile="$PWD/NuGet.Mobile.Config"

@@ -205,14 +205,14 @@ var tests = new (string Name, Action Run)[]
     })
 };
 
-tests = [.. tests, .. ChartGeometryTests.Cases];
+tests = [.. tests, .. ChartGeometryTests.Cases, .. ChartFrameTests.Cases];
 int failures=0;
 foreach (var (name,run) in tests)
 {
     try { run(); Console.WriteLine("PASS "+name); }
     catch (Exception error) { failures++; Console.Error.WriteLine("FAIL "+name+": "+error); }
 }
-Console.WriteLine($"{tests.Length-failures}/{tests.Length} regression suites passed (.NET {Environment.Version}); 16,200 randomized exact oracle scenarios included.");
+Console.WriteLine($"{tests.Length-failures}/{tests.Length} regression suites passed (.NET {Environment.Version}); 19,200 randomized exact oracle scenarios included.");
 return failures==0?0:1;
 
 static void Check(bool condition) { if (!condition) throw new InvalidOperationException("Condition failed."); }

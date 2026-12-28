@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android36.0;net11.0-android37.0</TargetFrameworks>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <PackageId>NkkinSoft.Charts.Android</PackageId>
+    <Version>0.1.0-preview.3</Version>
+    <Authors>NkkinSoft</Authors>
+    <Description>Native Android Canvas controls for NkkinSoft.Charts: reusable evidence-aware chart views without Skia or animation dependencies.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Nkkinsoft/NkkinSoft.Charts</RepositoryUrl>
+    <RepositoryType>git</RepositoryType><PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageIcon>package-icon.png</PackageIcon>
+    <PackageReadmeFile>ANDROID.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NkkinSoft.Charts/NkkinSoft.Charts.csproj" Condition="'$(UseChartPackageReferences)' != 'true'" />
+    <PackageReference Include="NkkinSoft.Charts" Version="[0.1.0-preview.3]" Condition="'$(UseChartPackageReferences)' == 'true'" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../assets/package-icon.png" Pack="true" PackagePath="/" />
+    <None Include="../../docs/ANDROID.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
