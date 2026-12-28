@@ -8,7 +8,7 @@ A lightweight, dependency-free chart geometry and offline intelligence toolkit f
 
 > **0.1.0-preview.2** is an early engineering preview. The package contains the managed geometry, analysis and SVG export APIs below. It is not a native chart control, MAUI view, full plotting platform, or stable API contract. Interactive rendering, native Android/MAUI adapters and physical-device performance validation are upcoming work.
 
-**License status:** the maintainer’s package-license decision is pending. This draft must not be published. The release guard deliberately rejects packages without explicit approved license metadata.
+**License:** MIT. Use, modify and redistribute the library under the terms of the included license.
 
 ## Contents
 
@@ -446,11 +446,11 @@ python3 scripts/verify_package.py artifacts
 python3 scripts/check_readme_examples.py artifacts
 ```
 
-Preview 2 original geometry passed **60/60 regression suites on each runtime**, including 16,200 independent randomized range, viewport, bar, pie, scatter and path oracle scenarios per runtime. The packaging process also verifies the embedded icon, README, dependency groups and symbols, and restores and executes this README's code examples using the **actual locally built package**, not a project reference. The benchmark and engineering details live under `docs/` in the repository. Until the license is selected, strict package verification intentionally fails; draft-only local smoke testing can run with `--allow-unlicensed-draft`. This option is never used by the release workflow.
+Preview 2 original geometry passed **60/60 regression suites on each runtime**, including 16,200 independent randomized range, viewport, bar, pie, scatter and path oracle scenarios per runtime. The packaging process also verifies the embedded icon, README, dependency groups and symbols, and restores and executes this README's code examples using the **actual locally built package**, not a project reference. The benchmark and engineering details live under `docs/` in the repository.
 
 ## License
 
-A distribution license has not yet been selected by the maintainer. No license grant is implied by this draft README or the planned NuGet release; publishing is blocked until the decision is recorded.
+NkkinSoft.Charts is licensed under the [MIT License](https://spdx.org/licenses/MIT.html), copyright © 2026 Nkkinsoft. The full license text is included in the repository and the NuGet package as `LICENSE`.
 
 ## Roadmap
 

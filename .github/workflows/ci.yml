@@ -32,11 +32,7 @@ jobs:
       - run: dotnet run --project tests/NkkinSoft.Charts.Tests -c Release -f net11.0 --no-build
       - run: dotnet run --project samples/AtlasStock.Insights -c Release -f net11.0 --no-build
       - run: dotnet pack src/NkkinSoft.Charts -c Release --no-build -o artifacts
-      - name: Validate draft package (license may still be pending)
-        if: github.event_name == 'pull_request' && github.event.pull_request.draft == true
-        run: python3 scripts/verify_package.py artifacts --allow-unlicensed-draft
-      - name: Validate licensed package on main or review-ready branch
-        if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+      - name: Validate licensed package, icon, README and symbols
         run: python3 scripts/verify_package.py artifacts
       - run: python3 scripts/check_readme_examples.py artifacts
       - if: github.event_name != 'pull_request' || github.event.pull_request.draft != true

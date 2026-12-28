@@ -4,7 +4,7 @@ This workflow publishes an **explicitly authorized** preview when a new version 
 
 ## Before the release
 
-1. Choose and verify the license, package identity and exact prerelease version in the project. Confirm the identifier and version are available on NuGet.org.
+1. Verify the approved MIT license, package identity and exact prerelease version in the project. Confirm the identifier and version are available on NuGet.org.
 2. Merge only the exact reviewed source after the required CI is green. Validate the final main tree and its version.
 3. Verify GitHub Actions is available and has included runner capacity. No spending increase is authorized by this project.
 4. Configure a GitHub repository secret named `NUGET_API_KEY` with a scoped, non-expired NuGet API key allowed to push the exact package. The value belongs only in GitHub Secrets; do not put it in code, README, command arguments, artifacts or logs.

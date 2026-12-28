@@ -44,8 +44,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path, help="Directory containing exactly the package pair")
     parser.add_argument("--require-repository-commit", help="Exact immutable commit expected in nuspec")
-    parser.add_argument("--allow-unlicensed-draft", action="store_true",
-                        help="Local draft smoke testing only; forbidden in release workflow")
     args = parser.parse_args()
     version = property_value("Version")
     require(property_value("PackageId") == PACKAGE_ID and bool(version), "project metadata mismatch")
@@ -90,8 +88,7 @@ def main():
             require(package.read(license_file) == (ROOT / license_file).read_bytes(), "license file differs")
             allowed.add(license_file)
         else:
-            require(args.allow_unlicensed_draft and license_node is None,
-                    "approved package license required; no publication is allowed for an unsigned licensing decision")
+            require(False, "approved package license metadata required")
         deps = child(m, "dependencies")
         require(deps is not None, "missing target groups")
         groups = list(deps)
